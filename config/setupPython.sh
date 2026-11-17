@@ -10,7 +10,7 @@ fi
 
 echo "Using package manager: $PACKAGE_MANAGER"
 
-PYTHON_PACKAGES=(python3 python3-pip pipx)
+PYTHON_PACKAGES=(python3 python3-pip)
 if ! command -v python3 &> /dev/null; then
     echo "Installing Python packages: ${PYTHON_PACKAGES[*]}"
     sudo "$PACKAGE_MANAGER" install "${PYTHON_PACKAGES[@]}"
