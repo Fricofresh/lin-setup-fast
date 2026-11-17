@@ -5,12 +5,14 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 source "$script_dir/../shared_functions.sh"
 
 require_command kwriteconfig6
+require_command realpath
 
 repo_root="$(dirname "$(dirname "$script_dir")")"
 icons_dir="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
 icon_path="$icons_dir/TNSLogo.png"
 kde_config="$(get_kde_config_dir)"
 appletsrc="$kde_config/plasma-org.kde.plasma.desktop-appletsrc"
+logo_source="$repo_root/picture/TNSLogo.png"
 
 # Containment and applet ids are assigned by Plasma and differ between
 # installations. Override them when the layout does not match the defaults.
@@ -35,8 +37,17 @@ write_applet_setting() {
 
 # Install the logo outside the repository so the launcher icon keeps working
 # when the repository is moved or removed.
-mkdir -p "$icons_dir"
-cp -f "$repo_root/picture/TNSLogo.png" "$icon_path"
+if [[ -f "$logo_source" ]]; then
+    mkdir -p "$icons_dir"
+    if ! cmp -s "$logo_source" "$icon_path"; then
+        cp -f "$logo_source" "$icon_path"
+    fi
+elif [[ -f "$icon_path" ]]; then
+    echo "Logo not found in repository, keeping installed copy at $icon_path"
+else
+    echo "Error: logo not found at $logo_source and no installed copy at $icon_path" >&2
+    exit 1
+fi
 
 write_applet_setting "[Containments][$panel_containment][Applets][$icon_applet][Configuration][General]" \
     --group Containments --group "$panel_containment" --group Applets --group "$icon_applet" --group Configuration --group General --key icon "$icon_path"
