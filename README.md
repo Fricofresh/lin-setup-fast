@@ -19,8 +19,13 @@ and package installation.
 ./setup.sh <command>
 ```
 
+Without a command (or with `tui`) a terminal UI starts: pick any single
+script and run it, run whole groups, read each script's documentation,
+view its source, and read or regenerate `SCRIPTS.md`.
+
 | Command | What it does |
 | --- | --- |
+| `(none)` / `tui` | Start the interactive terminal UI (`tui.sh`) |
 | `all` | Run every task in `config/` and its subdirectories (skips tasks that need arguments) |
 | `kde` | KDE Plasma settings, theme, shortcuts, taskbar/tray, krunner, kwin |
 | `audio` | PipeWire null sink / virtual microphone |
@@ -46,7 +51,11 @@ that mode.
 ## Layout
 
 ```
-setup.sh                     task runner
+setup.sh                     task runner (no arguments: starts the TUI)
+tui.sh                       terminal UI (whiptail)
+tools/
+  generate-script-docs.sh    generates SCRIPTS.md from the script headers
+SCRIPTS.md                   generated per-script documentation
 config/
   shared_functions.sh        shared helpers, sourced by the task scripts
   alternatives.yml           update-alternatives configuration
@@ -61,6 +70,14 @@ installation/                placeholder
 
 `config/shared_functions.sh` is a library and is sourced, never executed as a
 task.
+
+### Script documentation
+
+Every task script embeds its documentation as `##` comment lines at the top
+(`summary`, `fixes`, `notes`). `tools/generate-script-docs.sh` collects them
+into `SCRIPTS.md`; the TUI shows the same information for the selected task.
+Run `tools/generate-script-docs.sh --check` to verify that every task script
+has a documentation header (the script exits non-zero otherwise).
 
 ## TODO
 
@@ -93,8 +110,8 @@ task.
   - [ ] [YouTube Music](https://github.com/pear-devs/pear-desktop)
     - [ ] + Settings
 - [ ] Split settings to seperate files for singular runs
-- [ ] UI for configurations eg. [linutil](https://github.com/ChrisTitusTech/linutil)
-  - [ ] Add
+- [x] UI for configurations — whiptail TUI (`tui.sh`), started by running `./setup.sh` (idea from [linutil](https://github.com/ChrisTitusTech/linutil))
+  - [x] Add
 - [ ] Optional adding Steam
   - [ ] check for possible fixes with wrong partitions
 - [ ] Search if [Howdy](https://github.com/boltgolt/howdy) is something that could be implemented

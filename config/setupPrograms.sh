@@ -2,6 +2,13 @@
 set -euo pipefail
 shopt -s nullglob
 
+## summary: Install packages from an https URL or a local package list file
+## fixes:
+## * Downloads package lists only over https and cleans the list (comments,
+##   blank lines, duplicates removed)
+## * Installs via the detected package manager (nala/apt/pacman/dnf/zypper)
+## notes: needs an argument, e.g. ./setup.sh programs <url-or-path>
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 source "$SCRIPT_DIR/shared_functions.sh"
 

@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: Set up webcam tooling and a `camera` command
+## fixes:
+## * Installs v4l-utils when missing and reports the detected camera
+## * Installs Kamoso and registers camera/kamera as update-alternatives commands
+## notes: needs sudo for the package installation
+
 # Created with AI
 
 # Check if nala exists, otherwise use apt for package management

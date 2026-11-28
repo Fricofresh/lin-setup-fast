@@ -1,5 +1,14 @@
 #!/usr/bin/env bash
 
+## summary: Global keyboard shortcuts (kglobalshortcutsrc)
+## fixes:
+## * Meta+T opens terminator, Meta+I opens system settings,
+##   Ctrl+Shift+Esc opens the system monitor
+## * Alt+Space opens KRunner; the RunClipboard action is disabled
+## * KWin: virtual desktop switching, move window to desktop 2-5 and
+##   keep window above others
+## notes: shortcuts become active after re-login or a plasmashell restart
+
 # Setup KDE keybindings using kwriteconfig6 commands
 
 # Set up the keybinding for Terminator terminal 

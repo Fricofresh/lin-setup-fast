@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+
+## summary: Plasma locale settings (plasma-localerc)
+## fixes:
+## * English UI language with German formats for dates, numbers, currency etc.
+## notes: Plasma-level counterpart of setupGlobalLocale.sh
+
 # Setup language
 
 kwriteconfig6 --file ~/.config/plasma-localerc --group Formats --key LANG "en_US.UTF-8"

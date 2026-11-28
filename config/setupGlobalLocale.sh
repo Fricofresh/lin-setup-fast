@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: System locale: English UI with German regional formats
+## fixes:
+## * Keeps LANG and LC_MESSAGES on en_US so menus and messages stay English
+## * Switches numbers, dates, currency, paper, telephone and measurement to de_DE
+## notes: runs localectl (sudo when not root); takes effect after re-login
+
 # Language is English, while regional representation (numbers, dates, currency,
 # measurement) is German. Keep LC_MESSAGES English so the UI stays English too.
 LANG_VALUE="en_US.UTF-8"

@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: Install Python 3 + pip and register the `python` command
+## fixes:
+## * Installs python3 and python3-pip when missing
+## * Registers /usr/bin/python -> python3 with the detected version as priority
+## notes: needs sudo for package installation and update-alternatives
+
 # Check if nala exists, otherwise use apt for package management
 if command -v nala &> /dev/null; then
     PACKAGE_MANAGER="nala"

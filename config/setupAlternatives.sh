@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: Register command alternatives from config/alternatives.yml
+## fixes:
+## * Sets commands like `python` or `camera` consistently via update-alternatives
+##   instead of manual edits per tool
+## * Installs yq when missing and validates every entry before touching the system
+## * Skips missing or non-executable binaries and prints a processed/skipped/failed summary
+## notes: needs sudo; entries live in config/alternatives.yml, see ALTERNATIVES_README.md
+
 # Created with AI
 
 # setupAlternatives.sh - Manage update-alternatives from a single configuration file

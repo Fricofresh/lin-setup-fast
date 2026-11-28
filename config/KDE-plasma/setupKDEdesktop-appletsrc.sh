@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: Plasma panel and launcher icons (plasma-org.kde.plasma.desktop-appletsrc)
+## fixes:
+## * Installs TNSLogo.png into the user's icon directory and uses it as the
+##   application launcher icon
+## * Sets the taskbar launcher order (qpwgraph, settings, file manager,
+##   thunderbird, terminator, browser, youtube music)
+## * Configures the system tray entries (extra/known items, show all)
+## notes: copies the logo only when it changed, so repeated runs are cheap
+
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../shared_functions.sh"
 
 require_command kwriteconfig6

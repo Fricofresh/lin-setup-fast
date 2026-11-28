@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+## summary: Install and apply the WillowDark theme, Breeze Dark colors and Posy cursor
+## fixes:
+## * Clones the willow-theme repository and installs WillowDark as the
+##   aurorae window decoration
+## * Applies the Breeze Dark color scheme and look-and-feel, single click off
+## * Enables flat mouse acceleration and the Posy_Cursor cursor theme
+## notes: requires git and the plasma-apply-* tools; downloads from GitHub
+
 repo_url="https://github.com/doncsugar/willow-theme.git"
 clone_dir="$HOME/.cache/willow-theme"
 dest_dir="$HOME/.local/share/aurorae/themes/WillowDark"

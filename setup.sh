@@ -63,9 +63,12 @@ run_all() {
 
 show_help() {
     cat <<EOF
-Usage: $0 <command>
+Usage: $0 [command]
+
+Without a command the terminal UI (TUI) is started.
 
 Commands:
+  (none) | tui  Start the interactive terminal UI
   all           Run all configured setup tasks (except tasks needing arguments)
   kde           Run KDE/Plasma setup scripts
   audio         Run PipeWire audio setup scripts
@@ -77,12 +80,16 @@ Commands:
   help          Show this help
 
 Examples:
+  $0            Start the TUI
   $0 kde
   $0 programs https://example.com/packages.txt
 EOF
 }
 
 case "${1-}" in
+    ""|tui)
+        exec "$script_dir/tui.sh" "${@:2}"
+        ;;
     all)
         run_all
         ;;

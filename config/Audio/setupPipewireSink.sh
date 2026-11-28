@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # Written partially with AI
- 
+#
+## summary: Create a PipeWire null sink and a virtual microphone
+## fixes:
+## * Writes /etc/pipewire/pipewire.conf.d/10-pw-sink.conf with the
+##   "pw-effects" null audio sink (48 kHz stereo)
+## * Adds a virtual "Microphone" source (Audio/Source/Virtual)
+## * Restarts the pipewire and pipewire-pulse user services
+## notes: needs sudo to write the config; both devices show up in the audio mixer
+
 set -euo pipefail
 
 # Source shared functions

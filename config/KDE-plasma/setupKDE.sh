@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+## summary: General KDE settings: default terminal and file dialog behaviour
+## fixes:
+## * Sets terminator as the default terminal application and service
+## * KFileDialog: detail tree view, sorted by name with directories first,
+##   inline previews on, breadcrumbs off
+
 # Terminal
 kwriteconfig6 --file ~/.config/kdeglobals --group General --key TerminalService "terminator.desktop"
 kwriteconfig6 --file ~/.config/kdeglobals --group General --key TerminalApplication "terminator"
