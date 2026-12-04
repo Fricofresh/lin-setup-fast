@@ -7,6 +7,7 @@ and package installation.
 ## Requirements
 
 - `bash` 4.4 or newer
+- `go` (1.21+) for the TUI — `./setup.sh` builds it automatically on first run
 - KDE Plasma 6 for the `kde` tasks (`kwriteconfig6`, `plasma-apply-*`)
 - Package installation is written for Debian/Ubuntu (`nala` or `apt`); the
   `pacman`/`dnf`/`zypper` fallbacks exist, but the default package names are
@@ -19,13 +20,14 @@ and package installation.
 ./setup.sh <command>
 ```
 
-Without a command (or with `tui`) a terminal UI starts: pick any single
-script and run it, run whole groups, read each script's documentation,
-view its source, and read or regenerate `SCRIPTS.md`.
+Without a command (or with `tui`) a terminal UI starts (Go/Bubble Tea,
+linutil-style): pick any single script and run it, run whole groups,
+read each script's documentation, view its source, and read or regenerate
+`SCRIPTS.md`.
 
 | Command | What it does |
 | --- | --- |
-| `(none)` / `tui` | Start the interactive terminal UI (`tui.sh`) |
+| `(none)` / `tui` | Build (if needed) and start the interactive terminal UI |
 | `all` | Run every task in `config/` and its subdirectories (skips tasks that need arguments) |
 | `kde` | KDE Plasma settings, theme, shortcuts, taskbar/tray, krunner, kwin |
 | `audio` | PipeWire null sink / virtual microphone |
@@ -48,11 +50,25 @@ Examples:
 failures at the end. Tasks that require arguments (`programs`) are skipped in
 that mode.
 
+### Requirements for the TUI
+
+The terminal UI is written in Go ([Bubble Tea](https://github.com/charmbracelet/bubbletea)).
+`./setup.sh` builds it on demand, which needs the `go` toolchain; the built
+binary is placed in `build/` (git-ignored). Keybindings in the TUI:
+`↑↓/jk` move · `tab/hl` switch tabs · `enter` run · `i` docs · `v` source ·
+`r` run whole tab · `d` SCRIPTS.md viewer (`g` regenerates it) ·
+`a` about · `/` filter · `esc` clear filter/quit.
+
 ## Layout
 
 ```
-setup.sh                     task runner (no arguments: starts the TUI)
-tui.sh                       terminal UI (whiptail)
+setup.sh                     task runner (no arguments: builds and starts the TUI)
+tui/                         terminal UI source code (Go, Bubble Tea)
+  main.go                    entry point
+  app.go                     model and key handling
+  view.go                    dashboard and popup rendering
+  tasks.go                   task discovery and ## doc header parsing
+  styles.go                  lipgloss styles
 tools/
   generate-script-docs.sh    generates SCRIPTS.md from the script headers
 SCRIPTS.md                   generated per-script documentation
@@ -110,8 +126,9 @@ has a documentation header (the script exits non-zero otherwise).
   - [ ] [YouTube Music](https://github.com/pear-devs/pear-desktop)
     - [ ] + Settings
 - [ ] Split settings to seperate files for singular runs
-- [x] UI for configurations — whiptail TUI (`tui.sh`), started by running `./setup.sh` (idea from [linutil](https://github.com/ChrisTitusTech/linutil))
+- [x] UI for configurations — Bubble Tea TUI (`tui/`, linutil-style), built and started by running `./setup.sh` (idea from [linutil](https://github.com/ChrisTitusTech/linutil))
   - [x] Add
+  - [x] Migrate from the whiptail prototype (`tui.sh`, removed) to Go/Bubble Tea
 - [ ] Optional adding Steam
   - [ ] check for possible fixes with wrong partitions
 - [ ] Search if [Howdy](https://github.com/boltgolt/howdy) is something that could be implemented

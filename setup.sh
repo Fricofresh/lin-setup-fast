@@ -10,6 +10,22 @@ helper_scripts=("shared_functions.sh")
 # Tasks that need their own arguments and are therefore not part of `all`.
 argument_tasks=("setupPrograms.sh")
 
+tui_binary="$script_dir/build/lin-setup-tui"
+
+# The TUI is a Go program (Bubble Tea, linutil-style). Build it on demand.
+build_tui() {
+    if ! command -v go >/dev/null 2>&1; then
+        echo "Error: the TUI is written in Go — install the 'go' package," >&2
+        echo "or use the CLI commands (./setup.sh help)." >&2
+        exit 1
+    fi
+    mkdir -p "$(dirname "$tui_binary")"
+    if ! (cd "$script_dir" && go build -o "$tui_binary" ./tui); then
+        echo "Error: building the TUI failed." >&2
+        exit 1
+    fi
+}
+
 failed_tasks=()
 running_all=0
 
@@ -68,7 +84,7 @@ Usage: $0 [command]
 Without a command the terminal UI (TUI) is started.
 
 Commands:
-  (none) | tui  Start the interactive terminal UI
+  (none) | tui  Build (if needed) and start the interactive terminal UI
   all           Run all configured setup tasks (except tasks needing arguments)
   kde           Run KDE/Plasma setup scripts
   audio         Run PipeWire audio setup scripts
@@ -88,7 +104,8 @@ EOF
 
 case "${1-}" in
     ""|tui)
-        exec "$script_dir/tui.sh" "${@:2}"
+        build_tui
+        exec "$tui_binary" "$config_dir" "${@:2}"
         ;;
     all)
         run_all
